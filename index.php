@@ -1,6 +1,14 @@
 <?php
     require 'header.php';
-    require 'oeuvres.php';
+    require 'bdd.php';
+
+    $pdo = connexion();
+
+    $sql = 'SELECT * FROM oeuvres';
+
+    $statement = $pdo->query($sql);
+
+    $oeuvres = $statement->fetchAll();
 ?>
 <div id="liste-oeuvres">
     <?php foreach($oeuvres as $oeuvre): ?>
